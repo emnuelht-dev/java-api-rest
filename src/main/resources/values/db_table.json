@@ -1,0 +1,44 @@
+{
+  "usuario_table01": {
+    "nome": {
+      "type": "String",
+      "length": 55,
+      "default": "Nenhum"
+    },
+    "idade": {
+      "type": "String",
+      "length": 5,
+      "default": "Nenhum"
+    },
+    "modificado": {
+      "type": "Timestamp",
+      "length": "none",
+      "default": "CURRENT_TIMESTAMP"
+    }
+  },
+  "negocio_table01": {
+    "coluna": {
+      "type": "String",
+      "length": 20,
+      "default": "Nenhum"
+    },
+    "modificado": {
+      "type": "Timestamp",
+      "length": "none",
+      "default": "CURRENT_TIMESTAMP"
+    }
+  },
+  "manequinho_table01": {
+    "coluna": {
+      "type": "String",
+      "length": 20,
+      "default": "Nenhum"
+    },
+    "teste": {
+      "type": "String",
+      "length": 20,
+      "default": "Nenhum"
+    }
+  }
+}
+
