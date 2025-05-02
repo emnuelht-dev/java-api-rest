@@ -247,10 +247,14 @@ public class GenerateEntity {
                     JsonObject jsonLocal = JsonParser.parseString(file).getAsJsonObject();
                     JsonObject jsonExtern = JsonParser.parseString(body).getAsJsonObject();
 
+                    JsonArray jsonArrayLocal = new JsonArray();
                     System.out.println("----- LOCAL -----");
                     for (String key : jsonLocal.keySet()) {
+                        JsonObject object = new JsonObject();
+
                         if (!jsonExtern.has(key)) {
-                            System.out.println("FAILED - pai: " + key);
+                            object.addProperty("modificationTable", key);
+                            jsonArrayLocal.add(object);
                             continue;
                         }
 
@@ -259,7 +263,9 @@ public class GenerateEntity {
 
                         for (String subKey : objectPLocal.keySet()) {
                             if (!objectPExtern.has(subKey)) {
-                                System.out.println("FAILED - pai: " + key + ", filho: " + subKey);
+                                object.addProperty("table", key);
+                                object.addProperty("modificationColumn", subKey);
+                                jsonArrayLocal.add(object);
                                 continue;
                             }
 
@@ -270,54 +276,111 @@ public class GenerateEntity {
                                 String field = entry.getKey();
                                 String valueLocal = entry.getValue().getAsString();
 
-                                if (!subExtern.has(field)) {
-                                    System.out.println("FAILED - pai: " + key + ", filho: " + subKey + ", opt: " + field);
-                                    continue;
-                                }
+//                                if (!subExtern.has(field)) {
+//                                    System.out.println("FAILED - pai: " + key + ", filho: " + subKey + ", opt: " + field);
+//                                    object.addProperty("pai", key);
+//                                    object.addProperty("filho", subKey);
+//                                    object.addProperty("filho", subKey);
+//                                    continue;
+//                                }
 
                                 String valueExtern = subExtern.get(field).getAsString();
 
                                 if (!valueLocal.equals(valueExtern)) {
-                                    System.out.println("FAILED - pai: " + key + ", filho: " + subKey + ", local: " + valueLocal + ", extern: " + valueExtern);
+//                                    System.out.println("FAILED - pai: " + key + ", filho: " + subKey + ", local: " + valueLocal + ", extern: " + valueExtern);
+                                    object.addProperty("table", key);
+                                    object.addProperty("column", subKey);
+                                    object.addProperty("opt", field);
+                                    object.addProperty("modificationValue", valueLocal);
+                                    jsonArrayLocal.add(object);
+                                    object = new JsonObject();
                                 }
                             }
                         }
                     }
 
-                    System.out.println();
-                    System.out.println("----- EXTERN -----");
+                    for (JsonElement element : jsonArrayLocal) {
+                        System.out.println(element);
+                    }
 
+                    System.out.println();
+
+                    JsonArray jsonArrayExtern = new JsonArray();
                     for (String key : jsonExtern.keySet()) {
+                        JsonObject object = new JsonObject();
+
                         if (!jsonLocal.has(key)) {
-                            System.out.println("FAILED - pai: " + key);
+                            object.addProperty("modificationTable", key);
+                            jsonArrayExtern.add(object);
                             continue;
                         }
 
-                        JsonObject objectPLocal = jsonLocal.getAsJsonObject(key);
                         JsonObject objectPExtern = jsonExtern.getAsJsonObject(key);
+                        JsonObject objectPLocal = jsonLocal.getAsJsonObject(key);
 
                         for (String subKey : objectPExtern.keySet()) {
                             if (!objectPLocal.has(subKey)) {
-                                System.out.println("FAILED - pai: " + key + ", filho: " + subKey);
+                                object.addProperty("table", key);
+                                object.addProperty("modificationColumn", subKey);
+                                jsonArrayExtern.add(object);
                                 continue;
                             }
 
-                            JsonObject subLocal = objectPLocal.getAsJsonObject(subKey);
                             JsonObject subExtern = objectPExtern.getAsJsonObject(subKey);
+                            JsonObject subLocal = objectPLocal.getAsJsonObject(subKey);
 
                             for (Map.Entry<String, JsonElement> entry : subExtern.entrySet()) {
                                 String field = entry.getKey();
                                 String valueExtern = entry.getValue().getAsString();
 
-                                if (!subLocal.has(field)) {
-                                    System.out.println("FAILED - pai: " + key + ", filho: " + subKey + ", opt: " + field);
-                                    continue;
-                                }
+//                                if (!subLocal.has(field)) {
+//                                    object.addProperty("table", key);
+//                                    object.addProperty("column", subKey);
+//                                    object.addProperty("opt", field);
+//                                    object.addProperty("modificationValue", valueExtern);
+//                                    jsonArrayExtern.add(object);
+//                                    object = new JsonObject();
+//                                    continue;
+//                                }
 
                                 String valueLocal = subLocal.get(field).getAsString();
 
                                 if (!valueExtern.equals(valueLocal)) {
-                                    System.out.println("FAILED - pai: " + key + ", filho: " + subKey + ", local: " + valueLocal + ", extern: " + valueExtern);
+                                    object.addProperty("table", key);
+                                    object.addProperty("column", subKey);
+                                    object.addProperty("opt", field);
+                                    object.addProperty("modificationValue", valueExtern);
+                                    jsonArrayExtern.add(object);
+                                    object = new JsonObject();
+                                }
+                            }
+                        }
+                    }
+
+                    System.out.println("----- EXTERN -----");
+                    for (JsonElement element : jsonArrayExtern) {
+                        System.out.println(element);
+                    }
+
+                    System.out.println();
+                    System.out.println("----- RESPONSE ----");
+                    for (JsonElement element : jsonArrayExtern) {
+                        JsonObject object = element.getAsJsonObject();
+                        if (object.has("modificationTable")) {
+
+                            int p = object.get("modificationTable").getAsString().indexOf("__");
+                            String idTable = object.get("modificationTable").getAsString().substring(p);
+
+                            for (JsonElement elementLocal : jsonArrayLocal) {
+                                JsonObject objectLocal = elementLocal.getAsJsonObject();
+
+                                if (objectLocal.has("modificationTable")) {
+                                    int pLocal = objectLocal.get("modificationTable").getAsString().indexOf("__");
+                                    String idTableLocal = objectLocal.get("modificationTable").getAsString().substring(pLocal);
+
+                                    if (idTableLocal.equals(idTable)) {
+                                        System.out.println(objectLocal.get("modificationTable").getAsString());
+                                    }
                                 }
                             }
                         }
