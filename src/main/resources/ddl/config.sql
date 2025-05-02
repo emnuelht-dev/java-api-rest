@@ -1,4 +1,15 @@
-ALTER TABLE `negocio_table01` ADD COLUMN `coluna` varchar(20) NOT NULL;
-ALTER TABLE `negocio_table01` ADD COLUMN `modificado` TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
-ALTER TABLE `usuario_table01` DROP `email_do_cara`;
-ALTER TABLE `usuario_table01` DROP `senha`;
+CREATE TABLE IF NOT EXISTS usuario__tb01 (
+id BIGINT PRIMARY KEY AUTO_INCREMENT,
+nome__cl01 varchar(55) NOT NULL,
+idade__cl02 varchar(10) NOT NULL,
+modificado__cl03 TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS negocio__tb02 (
+id BIGINT PRIMARY KEY AUTO_INCREMENT,
+coluna__cl01 varchar(20) NOT NULL,
+modification__cl02 TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS manequinho__tb03 (
+id BIGINT PRIMARY KEY AUTO_INCREMENT,
+teste__cl01 varchar(50) NOT NULL
+);

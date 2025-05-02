@@ -1,42 +1,37 @@
 {
-  "usuario_table01": {
-    "nome": {
+  "usuario__tb01": {
+    "nome__cl01": {
       "type": "String",
       "length": 55,
       "default": "Nenhum"
     },
-    "idade": {
+    "idade__cl02": {
       "type": "String",
-      "length": 5,
+      "length": 10,
       "default": "Nenhum"
     },
-    "modificado": {
+    "modificado__cl03": {
       "type": "Timestamp",
       "length": "none",
       "default": "CURRENT_TIMESTAMP"
     }
   },
-  "negocio_table01": {
-    "coluna": {
+  "negocio__tb02": {
+    "coluna__cl01": {
       "type": "String",
       "length": 20,
       "default": "Nenhum"
     },
-    "modificado": {
+    "modification__cl02": {
       "type": "Timestamp",
       "length": "none",
       "default": "CURRENT_TIMESTAMP"
     }
   },
-  "manequinho_table01": {
-    "coluna": {
+  "manequinho__tb03": {
+    "teste__cl01": {
       "type": "String",
-      "length": 20,
-      "default": "Nenhum"
-    },
-    "teste": {
-      "type": "String",
-      "length": 20,
+      "length": 50,
       "default": "Nenhum"
     }
   }
